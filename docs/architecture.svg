@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">GCP Data Engineering Capstone Architecture</title>
+  <desc id="desc">Evidence-based batch and real-time streaming architecture for a Google Cloud retail analytics capstone. Unverified resource details are marked.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1L11 6L1 11Z" fill="#4285F4"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1L11 6L1 11Z" fill="#188038"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #202b3c; }
+      .title { font-size: 32px; font-weight: 700; }
+      .subtitle { font-size: 16px; fill: #566579; }
+      .section { font-size: 21px; font-weight: 700; letter-spacing: .3px; }
+      .service { font-size: 23px; font-weight: 700; }
+      .body { font-size: 17px; fill: #35445a; }
+      .small { font-size: 15px; fill: #526174; }
+      .micro { font-size: 14px; fill: #526174; }
+      .label { font-size: 14px; font-weight: 700; letter-spacing: .6px; }
+      .card { fill: #fff; stroke: #d3dce8; stroke-width: 1.5; }
+      .batch-panel { fill: #f0f6ff; stroke: #d5e4fa; stroke-width: 1.5; }
+      .stream-panel { fill: #f0f8f3; stroke: #d6eadd; stroke-width: 1.5; }
+      .arrow-b { fill: none; stroke: #4285F4; stroke-width: 3; marker-end: url(#arrow-blue); }
+      .arrow-s { fill: none; stroke: #188038; stroke-width: 3; marker-end: url(#arrow-green); }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f8fafc"/>
+
+  <g transform="translate(62 40)">
+    <rect x="0" y="0" width="7" height="61" rx="3.5" fill="#4285F4"/>
+    <text x="23" y="27" class="label" fill="#4285F4">NOVARETAIL  /  GOOGLE CLOUD</text>
+    <text x="23" y="62" class="title">Data Engineering Capstone</text>
+    <text x="23" y="89" class="subtitle">Evidence-based architecture · batch and real-time workflows · unverified details explicitly marked</text>
+    <g transform="translate(1127 8)">
+      <circle cx="7" cy="8" r="6" fill="#4285F4"/>
+      <text x="20" y="13" class="small">Batch</text>
+      <circle cx="98" cy="8" r="6" fill="#188038"/>
+      <text x="111" y="13" class="small">Streaming</text>
+      <rect x="211" y="2" width="13" height="13" rx="3" fill="#fff" stroke="#9aa7b8" stroke-dasharray="3 2"/>
+      <text x="231" y="13" class="small">Not verified</text>
+    </g>
+  </g>
+
+  <rect x="54" y="150" width="1492" height="302" rx="18" class="batch-panel"/>
+  <circle cx="87" cy="184" r="17" fill="#4285F4"/>
+  <text x="87" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">A</text>
+  <text x="116" y="191" class="section" fill="#2458a6">BATCH PROCESSING</text>
+  <text x="1438" y="188" text-anchor="end" class="small">successful batch job screenshot + later missing-file log</text>
+
+  <g>
+    <rect x="82" y="218" width="326" height="197" rx="13" class="card"/>
+    <g transform="translate(105 238)" fill="none" stroke="#4285F4" stroke-width="2.5">
+      <path d="M3 9Q3 3 10 3H47Q54 3 54 9V14Q54 20 47 20H10Q3 20 3 14Z"/>
+      <path d="M3 26Q3 20 10 20H47Q54 20 54 26V31Q54 37 47 37H10Q3 37 3 31Z"/>
+      <path d="M3 43Q3 37 10 37H47Q54 37 54 43V48Q54 54 47 54H10Q3 54 3 48Z"/>
+    </g>
+    <text x="174" y="258" class="label" fill="#4285F4">INPUT</text>
+    <text x="104" y="315" class="service">Cloud Storage</text>
+    <text x="104" y="342" class="small">Bucket: pathan-rasheed-khan-bucket</text>
+    <text x="104" y="365" class="body">Sample: sales_data_clean.csv</text>
+    <text x="104" y="389" class="small">Logged retry requested raw/sales_data_new.csv/</text>
+    <path d="M411 317H475" class="arrow-b"/>
+
+    <rect x="483" y="218" width="427" height="197" rx="13" class="card"/>
+    <g transform="translate(507 238)" fill="none" stroke="#f29900" stroke-width="2.5">
+      <circle cx="10" cy="11" r="6"/>
+      <circle cx="46" cy="11" r="6"/>
+      <circle cx="28" cy="45" r="6"/>
+      <path d="M16 11H40M13 16L25 40M43 16L31 40"/>
+    </g>
+    <text x="575" y="258" class="label" fill="#b26a00">BATCH TRANSFORM</text>
+    <text x="506" y="315" class="service">Dataflow</text>
+    <text x="506" y="342" class="body">Apache Beam Java SDK 2.75.0</text>
+    <text x="506" y="365" class="body">ReadCsvFile → ConvertToTableRow</text>
+    <text x="506" y="389" class="small">Successful screenshot shows separate good / bad writes</text>
+    <path d="M913 317H981" class="arrow-b"/>
+
+    <rect x="989" y="218" width="529" height="197" rx="13" class="card"/>
+    <g transform="translate(1012 236)" fill="none" stroke="#4285F4" stroke-width="2.5">
+      <ellipse cx="26" cy="8" rx="22" ry="7"/>
+      <path d="M4 8V45C4 49 14 53 26 53S48 49 48 45V8M4 26C4 30 14 34 26 34S48 30 48 26M4 43C4 47 14 51 26 51S48 47 48 43"/>
+    </g>
+    <text x="1074" y="258" class="label" fill="#4285F4">WAREHOUSE</text>
+    <text x="1013" y="302" class="service">BigQuery</text>
+    <text x="1013" y="326" class="small">Dataset: rasheed_khan_dataset</text>
+    <rect x="1013" y="340" width="224" height="46" rx="8" fill="#eef5ff" stroke="#bfd4f3"/>
+    <text x="1026" y="359" class="label" fill="#2458a6">GOOD RECORDS</text>
+    <text x="1026" y="377" class="micro">Destination table: Not verified</text>
+    <rect x="1250" y="340" width="243" height="46" rx="8" fill="#fff7eb" stroke="#ead7b4"/>
+    <text x="1263" y="359" class="label" fill="#966000">BAD RECORDS</text>
+    <text x="1263" y="377" class="micro">Destination table: Not verified</text>
+    <text x="1013" y="402" class="micro">pathan-rasheed-khan-table is shown separately; branch mapping unknown</text>
+  </g>
+  <rect x="54" y="474" width="1492" height="281" rx="18" class="stream-panel"/>
+  <circle cx="87" cy="508" r="17" fill="#188038"/>
+  <text x="87" y="514" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">B</text>
+  <text x="116" y="515" class="section" fill="#176b35">REAL-TIME STREAMING</text>
+  <text x="1438" y="512" text-anchor="end" class="small">documented flow; event-generator source not supplied</text>
+
+  <rect x="82" y="542" width="286" height="154" rx="13" class="card"/>
+  <g transform="translate(104 561)" fill="none" stroke="#188038" stroke-width="2.5">
+    <rect x="2" y="2" width="47" height="37" rx="5"/>
+    <path d="M10 13L16 18L10 23M21 24H34"/>
+  </g>
+  <text x="166" y="579" class="label" fill="#188038">DOCUMENTED SOURCE</text>
+  <text x="103" y="623" class="service">Python producer</text>
+  <text x="103" y="648" class="body">event_generator.py</text>
+  <text x="103" y="674" class="small">Mentioned in PDF; file not supplied</text>
+
+  <path d="M371 619H411" class="arrow-s"/>
+  <rect x="419" y="542" width="335" height="154" rx="13" class="card"/>
+  <g transform="translate(442 560)" fill="none" stroke="#188038" stroke-width="2.5">
+    <circle cx="7" cy="21" r="5"/><circle cx="34" cy="7" r="5"/><circle cx="34" cy="35" r="5"/>
+    <path d="M12 19L29 9M12 23L29 33"/>
+  </g>
+  <text x="490" y="579" class="label" fill="#188038">EVENT BUS</text>
+  <text x="441" y="623" class="service">Pub/Sub</text>
+  <text x="441" y="648" class="body">Topic: rasheed-khan-business-events</text>
+  <text x="441" y="674" class="small">Streaming input subscription: Not verified</text>
+
+  <path d="M758 619H800" class="arrow-s"/>
+  <rect x="808" y="542" width="360" height="154" rx="13" class="card"/>
+  <g transform="translate(831 560)" fill="none" stroke="#188038" stroke-width="2.5">
+    <circle cx="10" cy="11" r="6"/><circle cx="46" cy="11" r="6"/><circle cx="28" cy="45" r="6"/>
+    <path d="M16 11H40M13 16L25 40M43 16L31 40"/>
+  </g>
+  <text x="899" y="579" class="label" fill="#188038">STREAM PROCESS</text>
+  <text x="830" y="623" class="service">Dataflow template</text>
+  <text x="830" y="648" class="body">Pub/Sub Subscription to BigQuery</text>
+  <text x="830" y="674" class="small">Job: rasheed-khan-realtime-processing-rk</text>
+
+  <path d="M1172 619H1212" class="arrow-s"/>
+  <rect x="1220" y="542" width="298" height="154" rx="13" class="card"/>
+  <g transform="translate(1242 560)" fill="none" stroke="#188038" stroke-width="2.5">
+    <ellipse cx="24" cy="8" rx="21" ry="7"/>
+    <path d="M3 8V42C3 47 12 51 24 51S45 47 45 42V8M3 25C3 30 12 34 24 34S45 30 45 25"/>
+  </g>
+  <text x="1301" y="579" class="label" fill="#188038">ANALYTICS SINK</text>
+  <text x="1241" y="623" class="service">BigQuery</text>
+  <text x="1241" y="647" class="small">Dataset: rasheed_khan_realtime_</text>
+  <text x="1241" y="666" class="small">analytics_task7</text>
+  <text x="1241" y="685" class="small">Table: realtime_events</text>
+
+  <rect x="82" y="710" width="1436" height="30" rx="8" fill="#fff" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+  <text x="99" y="730" class="small">Streaming validation / invalid-event destination: Not verified. Batch SQL screenshot shows TotalAmount = Quantity × Price; not verified as a Dataflow transform.</text>
+
+  <path d="M62 792H1538" stroke="#d7dee8" stroke-width="1"/>
+  <text x="62" y="821" class="small">Evidence sources: capstone PDF · console screenshots · sample CSV/schema · Dataflow log export</text>
+  <text x="62" y="847" class="small">A later batch log reports no match for raw/sales_data_new.csv/; the uploaded local sample is sales_data_clean.csv.</text>
+  <text x="1538" y="847" text-anchor="end" class="micro">16:9 · 1600 × 900 · unverified items called out</text>
+</svg>

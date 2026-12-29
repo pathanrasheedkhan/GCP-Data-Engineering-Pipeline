@@ -1,0 +1,27 @@
+flowchart LR
+  subgraph BATCH["A. Batch processing"]
+    direction LR
+    GCS["Google Cloud Storage<br/>sales_data_clean.csv (local sample)<br/>Documented bucket: pathan-rasheed-khan-bucket"]
+    BDF["Google Cloud Dataflow — batch<br/>Apache Beam Java SDK 2.75.0<br/>ReadCsvFile → ConvertToTableRow"]
+    GOOD["Good records<br/>BigQuery table: Not verified"]
+    BAD["Bad records<br/>BigQuery table: Not verified"]
+    BQ["Google BigQuery<br/>Dataset: rasheed_khan_dataset<br/>pathan-rasheed-khan-table shown separately;<br/>branch mapping not verified"]
+    GCS --> BDF
+    BDF -->|"good branch"| GOOD
+    BDF -->|"bad branch"| BAD
+    GOOD --> BQ
+    BAD --> BQ
+  end
+
+  subgraph STREAM["B. Real-time streaming"]
+    direction LR
+    PRODUCER["Python event generator<br/>Documented in PDF;<br/>event_generator.py not supplied"]
+    TOPIC["Google Cloud Pub/Sub<br/>Topic: rasheed-khan-business-events<br/>Dataflow input subscription: Not verified"]
+    SDF["Google Cloud Dataflow — streaming<br/>Pub/Sub Subscription to BigQuery template<br/>Job: rasheed-khan-realtime-processing-rk"]
+    RTBQ["Google BigQuery<br/>rasheed_khan_realtime_analytics_task7<br/>Table: realtime_events"]
+    PRODUCER --> TOPIC
+    TOPIC --> SDF
+    SDF --> RTBQ
+  end
+
+  NOTE["Streaming validation / invalid-event destination: Not verified<br/>Batch run log also records a missing input object; see implementation-details.md"]

@@ -1,0 +1,45 @@
+[
+  {
+   
+    "name": "OrderID",
+    "type": "INTEGER"
+ },
+ 
+ {
+    "name": "CustomerID",
+    "type": "INTEGER"
+ },
+
+ {
+   "name": "ProductID",
+   "type": "INTEGER"
+
+ },
+
+
+ {
+   "name": "Quantity",
+   "type": "INTEGER"
+
+ },
+
+
+ {
+   "name": "Price",
+   "type": "FLOAT"
+
+ },
+
+ {
+   "name": "OrderDate",
+   "type":  "DATE"
+ },
+
+ {
+   "name": "ProductCategory",
+   "type": "STRING"
+
+ }
+
+
+]
